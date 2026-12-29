@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a1c">
+  <title>The Saturn Expedition</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="space" aria-label="3D view of Earth and stars"></canvas>
+
+  <header class="title">
+    <h1>The Saturn Expedition</h1>
+    <p>A universe waiting to be discovered.</p>
+  </header>
+
+  <footer class="hud">
+    <span>Drag to look around · Double tap to recentre</span>
+    <button id="quality" type="button">Quality: Auto</button>
+  </footer>
+
+  <div id="loader" class="screen">
+    <p id="loader-text">Preparing the expedition…</p>
+  </div>
+
+  <div id="error" class="screen" hidden>
+    <p id="error-text"></p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </div>
+
+  <script>
+    window.showError = function (message) {
+      document.getElementById('error-text').textContent = message;
+      document.getElementById('error').hidden = false;
+      document.getElementById('loader').hidden = true;
+    };
+    window.addEventListener('error', function (e) {
+      if (window.appStarted) return;
+      window.showError('Could not start: ' + (e.message || 'a file failed to load. Check your connection and file names.'));
+    }, true);
+    setTimeout(function () {
+      if (!window.appStarted) window.showError('Loading is taking too long. Check your connection and file names.');
+    }, 20000);
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
